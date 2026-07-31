@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="WG-Zimmer">
+  <defs>
+    <linearGradient id="hs-wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#26303F"/><stop offset="1" stop-color="#1C2531"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="200" rx="14" fill="url(#hs-wall)"/>
+  <rect y="146" width="320" height="54" fill="#33291F"/>
+  <path d="M0 146h320v6H0z" fill="#3E3225"/>
+  <g opacity=".5" stroke="#2A2118" stroke-width="2">
+    <path d="M40 152v48M100 152v48M160 152v48M220 152v48M280 152v48"/>
+  </g>
+  <rect x="30" y="34" width="74" height="58" rx="4" fill="#101822"/>
+  <rect x="36" y="40" width="62" height="46" rx="2" fill="#2E4A63"/>
+  <path d="M36 74l16-16 12 12 14-16 20 24H36z" fill="#3E6285"/>
+  <circle cx="82" cy="52" r="6" fill="#8FB8D8" opacity=".8"/>
+  <rect x="30" y="34" width="74" height="58" rx="4" fill="none" stroke="#0C121A" stroke-width="3"/>
+  <rect x="26" y="118" width="128" height="30" rx="5" fill="#3E5C86"/>
+  <rect x="26" y="110" width="128" height="12" rx="6" fill="#5A7DAC"/>
+  <rect x="32" y="98" width="34" height="16" rx="6" fill="#E5E9F0"/>
+  <rect x="70" y="100" width="26" height="14" rx="6" fill="#D2D8E2"/>
+  <rect x="26" y="148" width="128" height="6" rx="3" fill="#2F4666"/>
+  <rect x="186" y="104" width="104" height="8" rx="3" fill="#8A6A44"/>
+  <rect x="192" y="112" width="8" height="34" fill="#7A5C39"/>
+  <rect x="276" y="112" width="8" height="34" fill="#7A5C39"/>
+  <rect x="206" y="86" width="14" height="18" rx="2" fill="#A05B8A"/>
+  <rect x="224" y="82" width="12" height="22" rx="2" fill="#35608F"/>
+  <rect x="240" y="88" width="16" height="16" rx="2" fill="#C1863C"/>
+  <rect x="200" y="118" width="40" height="26" rx="3" fill="#2C3444"/>
+  <rect x="206" y="123" width="28" height="16" rx="2" fill="#4C8DFF" opacity=".55"/>
+  <path d="M258 146v-22a8 8 0 0 1 16 0" fill="none" stroke="#5A667A" stroke-width="3"/>
+  <path d="M266 40h6l14 26h-34z" fill="#3F4E63"/>
+  <circle cx="269" cy="72" r="10" fill="#FBBF24" opacity=".2"/>
+  <path d="M262 66h14l-3 8h-8z" fill="#E8C877"/>
+  <path d="M269 40V26" stroke="#3F4E63" stroke-width="3"/>
+  <rect x="120" y="40" width="46" height="34" rx="3" fill="#1B2430" stroke="#39485C" stroke-width="2"/>
+  <path d="M126 66l10-12 8 8 10-12 8 16z" fill="#4E6D8C" opacity=".8"/>
+</svg>

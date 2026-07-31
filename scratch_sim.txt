@@ -1,0 +1,92 @@
+  // ------------------------------------------------------------ simulation
+
+  /** @private */
+  _onDayChanged({ date, previous }) {
+    this._resolveApplications(date.absoluteDay);
+    this._retryPendingInterview();
+    this._checkMissedShift(previous);
+
+    if (date.weekdayIndex === PAYDAY_WEEKDAY) {
+      this._payOutPendingWages('Wochenlohn');
+      this.state.career.hoursThisWeek = 0;
+    }
+  }
+
+  /** @private */
+  _resolveApplications(today) {
+    for (const application of this.state.career.applications) {
+      if (application.status !== 'pending') continue;
+      if (today < application.resolveDay) continue;
+
+      if (application.kind === 'interview') {
+        if (this.state.career.interview) continue; // one interview at a time
+        this.interviews.start(application);
+        break;
+      }
+
+      const success = this.state.rng.chance(application.chance);
+      application.status = success ? 'accepted' : 'rejected';
+      application.resolvedDay = today;
+
+      this.bus.emit(EVENTS.CAREER_APPLICATION_RESOLVED, { application, success });
+
+      if (success) {
+        this.acceptJob(application.jobId);
+        // Any other pending application becomes obsolete.
+        for (const other of this.state.career.applications) {
+          if (other.status === 'pending') other.status = 'withdrawn';
+        }
+        break;
+      } else {
+        const needs = this.game.get('needs');
+        if (needs) needs.applyDeltas({ mood: -6, stress: 4 }, 'Absage');
+      }
+    }
+
+    if (this.state.career.applications.length > 30) {
+      this.state.career.applications = this.state.career.applications.slice(-30);
+    }
+  }
+
+  /**
+   * An interview question could not be shown because another event was
+   * pending - try again.
+   * @private
+   */
+  _retryPendingInterview() {
+    this.interviews.retryPending();
+  }
+
+  /** @private */
+  _checkMissedShift(previousDate) {
+    const job = this.jobDefinition;
+    const career = this.state.career;
+    if (!job || !previousDate) return;
+    if (career.startedOnDay < 0 || previousDate.absoluteDay < career.startedOnDay) return;
+    if (!job.schedule.days.includes(previousDate.weekdayIndex)) return;
+    if (career.lastWorkedDay === previousDate.absoluteDay) return;
+
+    career.missedShiftsAtJob = (career.missedShiftsAtJob ?? 0) + 1;
+    career.reliability = clamp(career.reliability - RELIABILITY_PENALTY_MISSED_SHIFT, 0, 100);
+    career.performance = clamp(career.performance - 4, PERFORMANCE_MIN, PERFORMANCE_MAX);
+    this.bus.emit(EVENTS.CAREER_SHIFT_MISSED, {
+      jobId: job.id,
+      missedDay: previousDate.absoluteDay,
+      reliability: career.reliability,
+      warnings: career.warnings,
+      maxWarnings: MAX_WARNINGS_BEFORE_FIRING,
+    });
+
+    // Too many missed shifts end the probation immediately.
+    if (this.probation.isAttendanceBroken()) {
+      this._failProbation();
+      return;
+    }
+    this._checkEmploymentRisk();
+  }
+}
+
+/** Minutes of one scheduled shift - used by the UI to show the time cost. */
+export function shiftMinutes(job, model = 'fulltime') {
+  return shiftHours(job, model) * MINUTES_PER_HOUR;
+}

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Mikroapartment">
+  <defs>
+    <linearGradient id="hm-wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#28323F"/><stop offset="1" stop-color="#1E2732"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="200" rx="14" fill="url(#hm-wall)"/>
+  <rect y="150" width="320" height="50" fill="#3A3227"/>
+  <path d="M0 150h320v5H0z" fill="#483E30"/>
+  <rect x="196" y="26" width="96" height="72" rx="4" fill="#0E1620"/>
+  <rect x="202" y="32" width="84" height="60" rx="2" fill="#2C4A66"/>
+  <path d="M202 70l20-18 16 14 18-20 30 26h-84z" fill="#3D6389"/>
+  <circle cx="266" cy="46" r="7" fill="#9CC3E2" opacity=".85"/>
+  <path d="M244 32v60M202 62h84" stroke="#0E1620" stroke-width="3"/>
+  <rect x="20" y="66" width="112" height="10" rx="3" fill="#4A5568"/>
+  <rect x="20" y="106" width="112" height="44" rx="4" fill="#38445A"/>
+  <rect x="24" y="110" width="50" height="36" rx="3" fill="#2C3648"/>
+  <rect x="80" y="110" width="48" height="36" rx="3" fill="#2C3648"/>
+  <circle cx="70" cy="128" r="2.6" fill="#8FA3BE"/>
+  <circle cx="84" cy="128" r="2.6" fill="#8FA3BE"/>
+  <rect x="20" y="98" width="112" height="10" rx="3" fill="#5A6A85"/>
+  <rect x="30" y="80" width="14" height="18" rx="2" fill="#34C08A"/>
+  <rect x="52" y="84" width="12" height="14" rx="2" fill="#E8A83E"/>
+  <rect x="72" y="82" width="10" height="16" rx="2" fill="#4C8DFF"/>
+  <rect x="152" y="112" width="120" height="30" rx="5" fill="#3E5C86"/>
+  <rect x="152" y="104" width="120" height="12" rx="6" fill="#5A7DAC"/>
+  <rect x="158" y="92" width="32" height="14" rx="6" fill="#E5E9F0"/>
+  <rect x="194" y="94" width="24" height="12" rx="6" fill="#D2D8E2"/>
+  <rect x="152" y="142" width="120" height="8" rx="4" fill="#2F4666"/>
+  <path d="M292 150v-28a10 10 0 0 0-20 0" fill="none" stroke="#5A667A" stroke-width="3"/>
+  <circle cx="282" cy="118" r="8" fill="#6DA85F"/>
+  <path d="M120 26v22" stroke="#3F4E63" stroke-width="3"/>
+  <path d="M108 48h24l6 12h-36z" fill="#41506A"/>
+  <ellipse cx="120" cy="72" rx="20" ry="10" fill="#FBBF24" opacity=".14"/>
+</svg>
